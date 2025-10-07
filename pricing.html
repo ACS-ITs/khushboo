@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+          /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #24292e;
+      overflow-x: hidden;
+    }
+        /* Navbar styling */
+    .navbar {
+      background-color: #02254b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+    .navbar .logo {
+      cursor: pointer;
+      user-select: none;
+    }
+    .navbar .logo img {
+      height: 60px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(84,202,238,0.6);
+      transition: transform 0.3s ease;
+    }
+    .navbar .logo img:hover {
+      transform: scale(1.1);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 8px 4px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-links li a:hover,
+    .nav-links li a:focus {
+      color: #00b2ff;
+      border-color: #00b2ff;
+      outline: none;
+    }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+    .hamburger div {
+      width: 26px;
+      height: 3px;
+      background-color: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 4px);
+    }
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+    /* Mobile menu */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        right: 0;
+        top: 56px;
+        background-color: #02254b;
+        flex-direction: column;
+        width: 220px;
+        height: calc(100% - 56px);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding-top: 2rem;
+        gap: 1.5rem;
+        box-shadow: -2px 0 12px rgba(0,0,0,0.6);
+        z-index: 9;
+      }
+      .nav-links.active {
+        transform: translateX(0);
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+    /* Reset default body spacing */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Landing section */
+.landing {
+  height: 100vh;          
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-container {
+  width: 100%;
+  height: 70vh;            /* image takes 70% of viewport */
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;           /* remove image bottom gap */
+}
+
+/* Text overlay: slightly above center for desktop and laptops */
+.image-container .text {
+  position: absolute;
+  left: 50%;               /* center horizontally */
+  top: 40%;                /* slightly above vertical center */
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+
+/* Mobile screens: smaller and still centered */
+@media (max-width: 768px) {
+  .image-container .text {
+    font-size: 3rem;
+    top: 35%;               /* slightly above center on mobile */
+  }
+}
+
+/* ---------------- Plans Section ---------------- */
+.plans-section {
+  padding: 0 50px 80px 50px; /* top padding 0 for no gap */
+  background-color: #f5f7fa;
+  text-align: center;
+  margin: 0;
+}
+
+.plans-heading {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 20px 0 50px 0;    /* small top margin */
+  color: #003366;
+  text-transform: uppercase;
+}
+
+/* Container for plan cards */
+.plans-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+/* ---------------- Plan Cards ---------------- */
+.plan-card {
+  border-radius: 20px;
+  padding: 30px 25px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.plan-card h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* Gradient backgrounds for each plan */
+.plan-card.bronze {
+  background: linear-gradient(135deg, #cd7f32, #ffb84d);
+}
+
+.plan-card.silver {
+  background: linear-gradient(135deg, #c0c0c0, #e6e6e6);
+  color: #003366;
+}
+
+.plan-card.gold {
+  background: linear-gradient(135deg, #ffd700, #ffcc33);
+  color: #003366;
+}
+
+.plan-card.enterprise {
+  background: linear-gradient(135deg, #003366, #3366cc);
+}
+
+/* Plan features list */
+.plan-card ul {
+  list-style: none;
+  padding-left: 0;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.plan-card ul li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+/* Talk button */
+.talk-btn {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #003366;
+  font-weight: 700;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.talk-btn:hover {
+  background-color: #003366;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1024px) {
+  .plans-container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .plans-section {
+    padding: 50px 20px;
+  }
+  .plans-container {
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+  }
+  .plan-card {
+    width: 90%;
+  }
+}
+/* Landing section */
+.landing {
+  height: 70vh;           /* reduce parent div height */
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.image-container {
+  width: 100%;
+  height: 100%;           /* fill the parent .landing div */
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;         /* removes bottom gap */
+}
+.notes-section {
+  width: 100%;
+  padding: 50px 10%;
+  background-color: #f5f8fa;
+  box-sizing: border-box;
+}
+
+.notes-container {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap; /* allows stacking on smaller screens */
+}
+
+.notes-left {
+  flex: 1;
+  min-width: 250px;
+}
+
+.notes-left h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #003366;
+  text-transform: uppercase;
+}
+
+.notes-left p {
+  font-size: 1.1rem;
+  color: #264d73;
+  font-weight: 600;
+}
+
+.notes-right {
+  flex: 2;
+  min-width: 300px;
+}
+
+.notes-right ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  color: #0a2d70;       /* darker blue for better readability */
+  line-height: 1.8;     /* more spacing between lines */
+  font-size: 1.2rem;
+  font-weight: 600;     /* make text bolder */
+}
+
+.notes-right ul li {
+  margin-bottom: 12px;  /* a little more spacing between points */
+}
+
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+  .notes-container {
+    flex-direction: column;
+  }
+  .notes-left, .notes-right {
+    min-width: 100%;
+  }
+}
+.premium-services {
+  width: 100%;
+  padding: 60px 10%;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.premium-container h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  color: #003366;
+  font-weight: 900;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.premium-container .premium-subtitle {
+  font-size: 1.1rem;
+  text-align: center;
+  color: #264d73;
+  margin-bottom: 50px;
+}
+
+.premium-content {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  flex-wrap: wrap; /* stack on mobile */
+}
+
+.features-left, .features-right {
+  flex: 1;
+  min-width: 250px;
+}
+
+.features-left h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #003366;
+  margin-bottom: 15px;
+}
+
+.features-left ul, .features-right ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  color: #0a2d70;
+  line-height: 1.8;
+  font-weight: 600;
+}
+
+.features-left ul li, .features-right ul li {
+  margin-bottom: 12px;
+}
+
+.premium-image {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.premium-image img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+  .premium-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .premium-image img {
+    max-width: 80%;
+    margin: 30px 0;
+  }
+}
+.features-right {
+    flex: 1;
+    min-width: 250px;
+    margin-left: 60px; /* shifts more to the right */
+}
+.button-container {
+  display: flex;
+  justify-content: center; /* horizontal center */
+  margin-top: 20px; /* space above button */
+}
+
+.contact-btn {
+  background-color: #0a4788; /* blue */
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-btn:hover {
+  background-color: #87baf0; /* darker blue hover */
+}
+.intro-line {
+  width: 10%;
+  height: 3px;
+  background-color: #3b1fda; /* golden accent line */
+  margin-top: 20px;
+  border-radius: 2px;
+}
+  
+</style>
+<body>
+   <nav class="navbar" role="navigation" aria-label="main navigation">
+  <a href="index.html" class="logo" tabindex="0" aria-label="Apex Cloud Systems Logo">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/951328f2-fa0b-42f7-ade1-df04af711517.png" alt="ACS Logo" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" tabindex="0">Home</a></li>
+    <li><a href="about.html" tabindex="0">About</a></li>
+    <li><a href="services.html" tabindex="0">Services</a></li>
+    <li><a href="pricing.html" tabindex="0">Pricing</a></li>
+    <li><a href="contact.html" tabindex="0">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+    <div></div><div></div><div></div>
+  </div>
+</nav>   
+  <div class="landing">
+  <div class="image-container">
+    <img src="pr.jpg" alt="Pricing Image">
+    <div class="text">Pricing</div>
+  </div>
+</div>
+<section class="plans-section">
+  <h2 class="plans-heading">SUBSCRIPTION BASED PLANS FOR REMOTE DATABASE MANAGEMENT SERVICES</h2>
+
+  <div class="plans-container">
+    <!-- Bronze Plan -->
+    <div class="plan-card bronze">
+      <h3>BRONZE</h3>
+      <ul>
+        <li>Upto 5 Databases Supported</li>
+        <li>Minimum Contract Period*</li>
+        <li>Free consultation*</li>
+        <li>ITIL Standard Support Services</li>
+        <li>Service as per predefined SLAs</li>
+        <li>Dedicated Account Manager</li>
+        <li>Database Support*</li>
+        <li>Database Health Check & Assessment</li>
+        <li>Predefined Checks on daily basis</li>
+        <li>Release and Change Execution</li>
+        <li>Basic Performance Tuning</li>
+        <li>Database Patching</li>
+        <li>Emergency / On-call DBA Support*</li>
+        <li>Database Monitoring*</li>
+      </ul>
+      <button class="talk-btn">TALK TO US</button>
+    </div>
+
+    <!-- Silver Plan -->
+    <div class="plan-card silver">
+      <h3>SILVER</h3>
+      <ul>
+        <li>Everything in Bronze +</li>
+        <li>10 Additional Databases Supported</li>
+        <li>Database Upgrade</li>
+        <li>Capacity Planning</li>
+        <li>New Features Configuration</li>
+        <li>Database Backup</li>
+        <li>Database Recovery</li>
+      </ul>
+      <button class="talk-btn">TALK TO US</button>
+    </div>
+
+    <!-- Gold Plan -->
+    <div class="plan-card gold">
+      <h3>GOLD</h3>
+      <ul>
+        <li>Everything in Bronze & Silver +</li>
+        <li>20 Additional Databases Supported</li>
+        <li>Weekend Support</li>
+        <li>15-30 minutes response time</li>
+        <li>High Availability</li>
+        <li>Disaster Recovery</li>
+        <li>Advance Performance Tuning</li>
+        <li>Database software installation</li>
+      </ul>
+      <button class="talk-btn">TALK TO US</button>
+    </div>
+
+    <!-- Enterprise Plan -->
+    <div class="plan-card enterprise">
+      <h3>ENTERPRISE</h3>
+      <ul>
+        <li>Everything in Bronze, Silver & Gold +</li>
+        <li>Unlimited Databases</li>
+        <li>New Database Build</li>
+        <li>Dedicated Account Manager</li>
+        <li>Comprehensive On-boarding</li>
+        <li>Preferential Support</li>
+      </ul>
+      <button class="talk-btn">TALK TO US</button>
+    </div>
+  </div>
+</section>
+<div class="intro-line"></div>
+<section class="notes-section">
+  <div class="notes-container">
+    <div class="notes-left">
+      <h2>PLEASE NOTE</h2>
+      <p>DESCRIPTION OF STARRED ITEMS</p>
+    </div>
+    <div class="notes-right">
+      <ul>
+        <li>Emergency DBA Support will incur extra cost & is not applicable for Gold & Enterprise package</li>
+        <li>2 hours Expert Consultancy per month</li>
+        <li>DB support definition refer contractual document</li>
+        <li>DB monitoring - this relies on customer's monitoring tools. If required we can set this up with extra cost</li>
+        <li>Minimum 3 months contract for Bronze & Silver</li>
+        <li>Minimum 6 months contract for Gold & Enterprise</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="intro-line"></div>
+<section class="premium-services">
+  <div class="premium-container">
+    <h2>PREMIUM ENTERPRISE SERVICES</h2>
+    <p class="premium-subtitle">Contact us to know more about our premium enterprise packages</p>
+
+    <div class="premium-content">
+      <div class="features-left">
+        <h3>The Features</h3>
+        <ul>
+          <li>1-year lock-in</li>
+          <li>Dedicated Account Manager</li>
+          <li>On-site & Off-site Options</li>
+          <li>Contact Us</li>
+          <li>Text Hover</li>
+        </ul>
+      </div>
+
+      <!-- Image between left and right -->
+      <div class="premium-image">
+        <img src="dbg.jpg" alt="Premium Enterprise">
+      </div>
+
+      <div class="features-right">
+        <ul>
+          <li>Unlimited queries</li>
+          <li>Unlimited Bandwidth</li>
+          <li>Free Consulting</li>
+          <li>Senior Resources</li>
+          <li>24 hours support</li>
+          <li>Weekly & Monthly Performance Reviews</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="button-container">
+  <button class="contact-btn">Contact Us</button>
+</div>
+<div class="intro-line"></div>
+ <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>

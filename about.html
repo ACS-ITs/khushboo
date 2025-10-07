@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #24292e;
+      overflow-x: hidden;
+    }
+        /* Navbar styling */
+    .navbar {
+      background-color: #02254b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+    .navbar .logo {
+      cursor: pointer;
+      user-select: none;
+    }
+    .navbar .logo img {
+      height: 60px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(84,202,238,0.6);
+      transition: transform 0.3s ease;
+    }
+    .navbar .logo img:hover {
+      transform: scale(1.1);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 8px 4px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-links li a:hover,
+    .nav-links li a:focus {
+      color: #00b2ff;
+      border-color: #00b2ff;
+      outline: none;
+    }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+    .hamburger div {
+      width: 26px;
+      height: 3px;
+      background-color: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 4px);
+    }
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+    /* Mobile menu */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        right: 0;
+        top: 56px;
+        background-color: #02254b;
+        flex-direction: column;
+        width: 220px;
+        height: calc(100% - 56px);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding-top: 2rem;
+        gap: 1.5rem;
+        box-shadow: -2px 0 12px rgba(0,0,0,0.6);
+        z-index: 9;
+      }
+      .nav-links.active {
+        transform: translateX(0);
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+   .container {
+  display: flex;
+  height: 70vh; /* full viewport height */
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 5%;
+  gap: 5%;
+  background-image: url('abt.webp'); /* your background image */
+  background-size: cover;          /* scale image to cover the entire div */
+  background-position: center;     /* center the image */
+  background-repeat: no-repeat;    /* prevent repeating */
+}
+
+  .left-text {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #e2dddd;
+  }
+  .right-image img {
+    max-width: 40vw;
+    height: auto;
+    border-radius: 8px;
+  }
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding-left: 0;
+      gap: 2rem;
+    }
+    .left-text {
+      font-size: 3rem;
+    }
+    .right-image img {
+      max-width: 80vw;
+    }
+  }
+  .introduction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 10%;
+  background-color: #f8f9fa;
+  font-family: 'Heebo', sans-serif;
+  flex-wrap: wrap;
+}
+
+.intro-content {
+  flex: 1;
+  min-width: 300px;
+  padding-right: 5%;
+}
+
+.intro-content h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin-bottom: 10px;
+}
+
+.intro-content h3 {
+  font-size: 1.6rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.intro-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.intro-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 280px;
+}
+
+.intro-image img {
+  width: 380px; /* increased from 320px */
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.intro-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .introduction {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 40px 5%;
+  }
+
+  .intro-content {
+    padding-right: 0;
+  }
+
+  .intro-image img {
+    width: 250px; /* also slightly bigger for mobile */
+    margin-bottom: 20px;
+  }
+}
+.intro-line {
+  width: 10%;
+  height: 3px;
+  background-color: #3b1fda; /* golden accent line */
+  margin-top: 20px;
+  border-radius: 2px;
+}
+.intro-subtext {
+  text-align: center;      /* center the text */
+  margin-top: 30px;        /* spacing from the line above */
+  font-size: 1.1rem;       /* same size as paragraph or slightly bigger */
+  line-height: 1.8;
+  color: #333;             /* dark professional text */
+  max-width: 800px;        /* optional, to avoid too wide on large screens */
+  margin-left: auto;
+  margin-right: auto;
+}
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 15px;
+  }
+
+  .card p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    .cards-container {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+  .info-section {
+    padding: 60px 20px;
+    background-color: #f8f8f8;
+    font-family: Arial, sans-serif;
+  }
+
+  .info-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+ .info-card {
+  position: relative;
+  background-color: #fff;
+  padding: 30px 20px 20px 20px;
+  border-radius: 12px;
+  border: 2px solid #000; /* black border */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+
+  .info-number {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 60px;
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.3); /* darker number */
+}
+
+
+  .info-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 22px;
+    color: #333;
+  }
+
+  .info-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  @media (max-width: 768px) {
+    .info-number {
+      font-size: 40px;
+    }
+  }
+    </style>
+</head>
+<body>
+     <nav class="navbar" role="navigation" aria-label="main navigation">
+  <a href="index.html" class="logo" tabindex="0" aria-label="Apex Cloud Systems Logo">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/951328f2-fa0b-42f7-ade1-df04af711517.png" alt="ACS Logo" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" tabindex="0">Home</a></li>
+    <li><a href="about.html" tabindex="0">About</a></li>
+    <li><a href="services.html" tabindex="0">Services</a></li>
+    <li><a href="pricing.html" tabindex="0">Pricing</a></li>
+    <li><a href="contact.html" tabindex="0">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+  <div class="container">
+    <div class="left-text">ABOUT US</div>
+    </div>
+    <section class="introduction">
+  <div class="intro-content">
+    <h2>INTRODUCTION</h2>
+    <h3>Who We Are</h3>
+    <p>
+      <strong>Apex Cloud Solutions</strong> is an IT solution provider operational since 2014 with headquarters in Hyderabad, India. 
+      Within a few years, we sought newer markets and focused our attention on the growing Enterprise Solutions 
+      and IT Infrastructure for the corporate sector. We have also formed strategic alliances with various key vendors 
+      in order to position ourselves as a Turn-Key IT Solutions Provider.
+    </p>
+  </div>
+  <div class="intro-image">
+    <img src="logo.png" alt="Apex Cloud Solutions Logo">
+  </div>
+</section>
+<div class="intro-line"></div>
+
+  <p class="intro-subtext">
+  <strong>Apex Cloud Solutions</strong> concentrates in bringing Information Technology solutions to the forefront to improve IT efficiency, governance, and productivity of our clients. We constantly innovate our methodologies to provide you the best-in-class service in these categories:
+</p>
+<div class="cards-container">
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/oracle-logo.png" alt="Oracle GoldenGate">
+    <p>Oracle GoldenGate Support & Services</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/computer.png" alt="Tech Solutions">
+    <p>Technology Solutions from design to implementation</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/server.png" alt="Oracle Engineered Systems">
+    <p>Oracle Engineered Systems</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/security-checked.png" alt="Security Solutions">
+    <p>Security Solutions from design to implementation</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/database.png" alt="Remote Database">
+    <p>Remote Database Services</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/it.png" alt="Managed IT Services">
+    <p>Managed IT Services (NOC, SOC, ITSM)</p>
+  </div>
+  <div class="card">
+  <img src="https://static.thenounproject.com/png/erp-icon-7825764-512.png" alt="ERP Services">
+  <p>ERP (SAP, Oracle E-Business Suite)</p>
+</div>
+
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/contract.png" alt="AMC">
+    <p>Comprehensive AMC (Annual Maintenance Contract)</p>
+  </div>
+</div>
+<div class="intro-line"></div>
+<section class="info-section">
+  <div class="info-container">
+    <div class="info-card">
+      <span class="info-number">1</span>
+      <h3>Our Mission</h3>
+      <p>To make IT simple for our customers, replacing the burden of high contact IT services with intelligently designed solutions that span from consultancy, design and deployment all the way through to live support.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-number">2</span>
+      <h3>Our Vision</h3>
+      <p>At Apex Cloud Solutions our vision is to be the most trusted and respected IT provider. Since our launch, we have devotedly stayed true to three core principles: our people, our expertise and our support.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-number">3</span>
+      <h3>Our People</h3>
+      <p>Our people are the face and voice of Apex Cloud Solutions, and it is through our commitment to employing the very best people throughout the organisation that we are able to deliver exceptional services to our customers.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-number">4</span>
+      <h3>Our Expertise</h3>
+      <p>We see ourselves as IT Champions for our customers, providing not only reactive support but also proactive guidance on how IT can best meet their developing needs. In order to achieve this we must be experts not only on the ever-changing IT landscape, but also on the industry sectors in which our customers operate.</p>
+    </div>
+  </div>
+  <div class="intro-line"></div>
+</section>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
+  </script>
+  
+</body>
+</html>

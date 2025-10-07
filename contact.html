@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+         /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #24292e;
+      overflow-x: hidden;
+    }
+        /* Navbar styling */
+    .navbar {
+      background-color: #02254b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+    .navbar .logo {
+      cursor: pointer;
+      user-select: none;
+    }
+    .navbar .logo img {
+      height: 60px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(84,202,238,0.6);
+      transition: transform 0.3s ease;
+    }
+    .navbar .logo img:hover {
+      transform: scale(1.1);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 8px 4px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-links li a:hover,
+    .nav-links li a:focus {
+      color: #00b2ff;
+      border-color: #00b2ff;
+      outline: none;
+    }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+    .hamburger div {
+      width: 26px;
+      height: 3px;
+      background-color: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 4px);
+    }
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+    /* Mobile menu */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        right: 0;
+        top: 56px;
+        background-color: #02254b;
+        flex-direction: column;
+        width: 220px;
+        height: calc(100% - 56px);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding-top: 2rem;
+        gap: 1.5rem;
+        box-shadow: -2px 0 12px rgba(0,0,0,0.6);
+        z-index: 9;
+      }
+      .nav-links.active {
+        transform: translateX(0);
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+    /* Reset default body spacing */
+    .landing-get-in-touch {
+  position: relative;
+  height: 100vh; /* full viewport height */
+  background-image: url('jh.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center; /* vertical center */
+}
+
+.content {
+  margin-left: 50px; /* space from left edge */
+  max-width: 40%; /* keep text confined to left side */
+  color: white;
+}
+
+.content h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* subtle shadow for readability */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    max-width: 80%;
+    margin-left: 20px;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+}
+.content h1 {
+  font-size: 4.5rem; /* increased from 3rem to 4.5rem */
+  font-weight: bold;
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content h1 {
+    font-size: 3rem; /* increased from 2rem to 3rem on smaller screens */
+  }
+}
+.landing-get-in-touch {
+  height: 75vh; /* reduced from 100vh to 75vh */
+  /* ... other styles remain unchanged ... */
+}
+.office-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 80px auto;
+  background: #ffffff;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  padding: 50px 40px;
+  gap: 40px;
+  font-family: 'Heebo', sans-serif;
+}
+
+.office-left, .office-right {
+  flex: 1;
+  min-width: 340px;
+}
+
+.office-left h2 {
+  font-size: 2.2rem;
+  color: #004aad;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.office-left p {
+  font-size: 1.05rem;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.office-left .address-title {
+  font-weight: 700;
+  color: #004aad;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.office-left .address {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.contact-details {
+  margin-top: 12px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.contact-item img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.8;
+}
+
+/* Contact Form Styling */
+.contact-form {
+  background: #f4f6fa;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+.contact-form h3 {
+  text-align: center;
+  color: #004aad;
+  font-size: 1.7rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #004aad;
+  box-shadow: 0 0 5px rgba(0,74,173,0.2);
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #004aad;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #023a84;
+}
+
+@media (max-width: 768px) {
+  .office-section {
+    flex-direction: column;
+    padding: 30px;
+  }
+}
+.office-right {
+  flex: 1;
+  min-width: 340px;
+  margin-top: -35px; /* Moves form slightly up */
+}
+.intro-line {
+  width: 10%;
+  height: 3px;
+  background-color: #3b1fda; /* golden accent line */
+  margin-top: 20px;
+  border-radius: 2px;
+}
+  
+</style>
+<body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+  <a href="index.html" class="logo" tabindex="0" aria-label="Apex Cloud Systems Logo">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/951328f2-fa0b-42f7-ade1-df04af711517.png" alt="ACS Logo" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" tabindex="0">Home</a></li>
+    <li><a href="about.html" tabindex="0">About</a></li>
+    <li><a href="services.html" tabindex="0">Services</a></li>
+    <li><a href="pricing.html" tabindex="0">Pricing</a></li>
+    <li><a href="contact.html" tabindex="0">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+    <div></div><div></div><div></div>
+  </div>
+</nav>  
+  <!-- Landing Page Section -->
+<section class="landing-get-in-touch">
+  <div class="content">
+    <h1>Get In Touch With Our Experts</h1>
+  </div>
+</section>
+  <section class="office-section">
+  <div class="office-left">
+    <h2>Apex Cloud Solutions Office</h2>
+    <p>
+      Apex Cloud Solutions delivers expert cloud and IT services tailored to your business needs. 
+      We prioritize real-time support and close client collaboration to ensure seamless results. 
+      Our dedicated professionals are committed to driving your digital transformation with precision and reliability.
+    </p>
+
+    <div class="address-title">Hyderabad Office:</div>
+    <div class="address">20-4-338, Khilwath, Hyderabad, Telangana</div>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email Icon">
+        <span>info@apexcloudsolutions.com</span>
+      </div>
+      <div class="contact-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Phone Icon">
+        <span>+91 98765 43210</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="office-right">
+    <form class="contact-form">
+      <h3>Contact Us</h3>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="text" placeholder="Phone Number" required>
+      <input type="text" placeholder="Country" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+<div class="intro-line"></div>
+ <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>

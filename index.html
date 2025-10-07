@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apex Cloud Systems | OCI IT Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', Arial, sans-serif;
+      color: #24292e;
+      overflow-x: hidden;
+    }
+    
+    /* Navbar styling */
+    .navbar {
+      background-color: #02254b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+    .navbar .logo {
+      cursor: pointer;
+      user-select: none;
+    }
+    .navbar .logo img {
+      height: 60px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(84,202,238,0.6);
+      transition: transform 0.3s ease;
+    }
+    .navbar .logo img:hover {
+      transform: scale(1.1);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 8px 4px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-links li a:hover,
+    .nav-links li a:focus {
+      color: #00b2ff;
+      border-color: #00b2ff;
+      outline: none;
+    }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+    .hamburger div {
+      width: 26px;
+      height: 3px;
+      background-color: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 4px);
+    }
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+    /* Mobile menu */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        right: 0;
+        top: 56px;
+        background-color: #02254b;
+        flex-direction: column;
+        width: 220px;
+        height: calc(100% - 56px);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding-top: 2rem;
+        gap: 1.5rem;
+        box-shadow: -2px 0 12px rgba(0,0,0,0.6);
+        z-index: 9;
+      }
+      .nav-links.active {
+        transform: translateX(0);
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+    /* Hero Section */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: calc(100vh - 80px);
+      padding: 0 1rem;
+      z-index: 1;
+      color: #22c1ff; /* bright cyan-blue */
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      max-width: 800px;
+      font-weight: 400;
+      line-height: 1.6;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      color: #a7d8ff; /* lighter sky blue */
+    }
+    .hero p span {
+      color: #0077cc; /* rich azure blue */
+      font-weight: 600;
+    }
+    .btn-get-in-touch {
+      margin-top: 2rem;
+      background-color: #0099ff; /* vibrant blue */
+      border: none;
+      padding: 12px 28px;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,153,255,0.5);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      z-index: 1;
+    }
+    .btn-get-in-touch:hover,
+    .btn-get-in-touch:focus {
+      background-color: #006fcc; /* darker blue */
+      box-shadow: 0 8px 20px rgba(0,111,204,0.7);
+      outline: none;
+    }
+    .landing-page {
+    height: 100vh;
+    background: url('we.webp') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 50px;
+    color: white;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+  }
+  .content {
+    max-width: 500px;
+  }
+  .company-name {
+    font-size: 4rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0 0 10px 0;
+  }
+  .tagline {
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+  @media (max-width: 600px) {
+  .landing-page {
+    justify-content: flex-start; /* align content to top vertically */
+    padding-left: 20px;
+    padding-bottom: 18vh; /* adjust spacing from top */
+    text-align: center;
+  }
+  .company-name {
+    font-size: 3rem;
+  }
+  .tagline {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+}
+
+  .btn-get-in-touch {
+  margin-top: 2rem;
+  background-color: #0099ff; /* vibrant blue */
+  border: none;
+  padding: 12px 28px;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,153,255,0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+}
+
+.btn-get-in-touch:hover,
+.btn-get-in-touch:focus {
+  background-color: #006fcc; /* darker blue */
+  box-shadow: 0 8px 20px rgba(0,111,204,0.7);
+  outline: none;
+}
+.highlight {
+  color: #d67f7f; /* Darker blue shade */
+  font-weight: 1000;
+}
+
+.gradient-heading {
+    font-size: 2.5rem; /* Large size */
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(90deg, #e63946, #457b9d, #1d3557);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 40px 20px 20px;
+    line-height: 1.3;
+  }
+  .company-intro {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 20px;
+    color: #333;
+  }
+  /* Responsive adjustments for smaller screens */
+  @media screen and (max-width: 768px) {
+    .gradient-heading {
+      font-size: 2rem;
+      margin: 30px 15px 15px;
+      line-height: 1.2;
+    }
+    .company-intro {
+      font-size: 1rem;
+      padding: 0 10px;
+      max-width: 95%;
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .gradient-heading {
+      font-size: 1.5rem;
+      margin: 25px 10px 10px;
+      line-height: 1.1;
+    }
+    .company-intro {
+      font-size: 0.95rem;
+      padding: 0 8px;
+      max-width: 100%;
+    }
+  }
+  .cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: #02254b;
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  padding: 3rem 1.4rem 2rem 1.4rem; /* increased top padding */
+  width: 230px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem; /* increased gap for better spacing */
+  transition: background 0.3s ease, transform 0.25s ease;
+}
+
+.card-logo {
+  width: 110px;   /* bigger logo width */
+  height: 110px;  /* bigger logo height */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 0 5px rgba(5, 74, 145, 0.7));
+}
+
+/* Logos for each card */
+.card-db-replication .card-logo {
+  background-image: url('2.png');
+}
+.card-oracle-engineered .card-logo {
+  background-image: url('4.png');
+}
+.card-remote-support .card-logo {
+  background-image: url('3.png');
+}
+.card-cyber-security .card-logo {
+  background-image: url('5.png');
+}
+.card-cloud-consult .card-logo {
+  background-image: url('1.png');
+}
+.card-enterprise-planning .card-logo {
+  background-image: url('6.png');
+}
+
+.service-card h3 {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.service-card p {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #a5bee1;
+  margin: 0;
+  text-align: center;
+}
+
+.service-card:hover,
+.service-card:focus {
+  background: #054a91;
+  transform: translateY(-6px);
+  outline: none;
+  box-shadow: 0 12px 32px rgba(5, 74, 145, 0.8);
+}
+
+@media (max-width: 768px) {
+  .cards-container {
+    flex-direction: column;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .service-card {
+    width: 100%;
+  }
+}
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem; /* smaller gap */
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: #02254b;
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  padding: 2rem 1rem 1.5rem 1rem; /* reduced padding */
+  width: calc((100% / 3) - 1.5rem); /* smaller width for smaller cards */
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem; /* slightly smaller gap */
+  transition: background 0.3s ease, transform 0.25s ease;
+}
+
+.card-logo {
+  width: 130px;  /* slightly smaller enlarged logos */
+  height: 130px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 0 5px rgba(5, 74, 145, 0.7));
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .service-card {
+    width: calc((100% / 2) - 1.5rem); /* two cards per row */
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-container {
+    flex-direction: column;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .service-card {
+    width: 100%; /* full width on mobile */
+  }
+}
+@media (max-width: 768px) {
+  .service-card h3 {
+    text-align: center;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .service-card {
+    width: calc((100% / 3) - 3rem); /* slightly smaller width */
+    padding: 1.8rem 1rem 1.3rem 1rem; /* reduced padding */
+  }
+
+  .card-logo {
+    width: 120px;  /* slightly smaller logo */
+    height: 120px;
+    
+  }
+  .service-card h3 {
+    text-align: center;
+  }
+}
+.service-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 60px;
+  background: #f9f9f9;
+}
+
+.service-content {
+  flex: 1;
+  max-width: 600px;
+  color: #02254b;
+  font-family: Arial, sans-serif;
+}
+
+.service-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  color: #0056b3;
+}
+
+.service-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.service-list {
+  list-style-type: disc;
+  padding-left: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.service-list li {
+  margin-bottom: 8px;
+}
+
+.service-image {
+  flex: 1;
+  max-width: 600px;
+}
+
+.service-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  object-fit: cover;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 900px) {
+  .service-section {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .service-content, .service-image {
+    max-width: 100%;
+  }
+  .service-image {
+    margin-top: 30px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .service-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 40px;
+    padding: 40px 60px;
+  }
+
+  .service-content {
+    flex: 1;
+    max-width: 600px;
+  }
+
+  .service-image {
+    flex: 1;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-image img {
+    max-height: 500px; /* limit max height */
+    width: auto; /* keep aspect ratio */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    object-fit: contain;
+  }
+}
+.big-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.small-text {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.cyber-section {
+  display: flex;
+  width: 100%;
+  align-items: stretch; /* ensures both columns are always equal height */
+  min-height: 400px;
+  gap: 0;
+}
+
+.cyber-image {
+  width: 50%;
+  display: flex;
+  align-items: stretch;   /* child (img) fills the height */
+}
+
+.cyber-image img {
+  width: 100%;
+  height: 93%;
+  object-fit: cover;      /* crop excess sides if needed, always fills parent */
+  border-radius: 0;
+}
+
+.cyber-content {
+  width: 50%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f9f9f9;
+  color: #02254b;
+}
+
+.cyber-content h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #0056b3;
+}
+
+.cyber-content p {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.cyber-list {
+  list-style-type: disc;
+  padding-left: 22px;
+  margin-bottom: 20px;
+}
+
+.cyber-list li {
+  margin-bottom: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.cyber-btn {
+  background: #0056b3;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s;
+  
+}
+.cyber-btn:hover {
+  background: #02254b;
+}
+
+/* Responsive adjustment for mobile/tablet */
+@media (max-width: 900px) {
+  .cyber-section {
+    flex-direction: column;
+  }
+  .cyber-image,
+  .cyber-content {
+    width: 100%;
+    min-height: 200px;
+  }
+  .cyber-image img {
+    min-height: 200px;
+    height: 200px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .cyber-image {
+    margin-left: 40px;           /* moves the image right */
+    width: 50%;
+    display: flex;
+    align-items: stretch;
+  }
+}
+.cyber-content h2 {
+  font-size: 2.4rem;        /* big font size */
+  font-weight: 800;         /* bold */
+  margin-top: -45px;        /* move further up */
+  margin-bottom: 14px;
+  color: #0056b3;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+}
+.cyber-content p,
+.cyber-list li {
+  line-height: 1.8; /* increases space between lines */
+}
+.highlight {
+  font-weight: 700;    /* bold */
+  font-size: 1.4rem;   /* slightly bigger */
+  color: #02254b;
+}
+@media (max-width: 900px) {
+  .cyber-image {
+    padding-left: 12px;  /* add left padding */
+    padding-right: 12px; /* add right padding */
+  }
+
+  .cyber-image img {
+    border-radius: 6px;  /* optional: soften corners */
+  }
+}
+
+@media (max-width: 900px) {
+  .cyber-content h2 {
+    margin-top: 15px; /* pushes the heading down */
+  }
+}
+.oci-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+}
+
+.oci-left {
+  flex: 1;
+  padding: 32px 24px;
+  background: #f9f9fb;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.oci-left h2 {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  color: #242263;
+}
+
+.oci-left .company {
+  font-weight: bold;
+  color: #353ab6;
+}
+
+.oci-left ul {
+  margin: 24px 0 0 0;
+  padding-left: 22px;
+}
+
+.oci-left li {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.oci-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Optional: add padding or border as needed */
+}
+
+.oci-right img {
+  width: auto;
+  height: 80%; /* Adjust to match content nicely */
+  max-height: 400px; /* Set a sensible max-height */
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(44,50,73,0.06);
+  background: #fff;
+}
+.oci-left h2 {
+  margin-bottom: 24px;
+  font-size: 3rem;         /* Large, prominent heading */
+  color: #242263;
+  line-height: 1.1;
+}
+
+.oci-right img {
+  width: 100%;          /* Make image take full width of its container */
+  max-width: 950px;     /* Increase max width significantly */
+  height: 480px;        /* Maintain good height for proportion */
+  max-height: 600px;    /* Optional to limit max height */
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(44,50,73,0.06);
+  background: #fff;
+  display: block;
+}
+@media (max-width: 768px) {
+  .oci-layout {
+    flex-direction: column;           /* Stack left and right vertically */
+    align-items: center;
+  }
+  .oci-left, .oci-right {
+    flex: none;
+    width: 100%;                      /* Full width for both sides */
+    padding: 20px 16px;
+  }
+  .oci-right img {
+    width: 100%;                      /* Full width responsive image */
+    height: auto;                     /* Maintain aspect ratio */
+    max-height: none;                 /* Remove height caps */
+    margin-top: 20px;                 /* Spacing from text */
+  }
+}
+.checkbox-box {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 30px 24px;
+  background: #f9f9fb;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(44,50,73,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.checkbox-groups-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.checkbox-group h3 {
+  font-size: 1.5rem;
+  color: #353ab6;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #d0d4f7;
+  padding-bottom: 8px;
+}
+
+.tick-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tick-list li {
+  position: relative;
+  margin-bottom: 14px;
+  padding-left: 30px;
+  font-size: 18px;
+  color: #353a6a;
+}
+
+.tick-list li::before {
+  content: "✔"; /* Unicode check mark */
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #353ab6;
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.it-security-box {
+  background: #353ab6;
+  color: white;
+  padding: 30px 24px;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  border-radius: 12px;
+  font-size: 2.4rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.consulting-button {
+  display: inline-block;
+  background: #242263;
+  color: white;
+  padding: 16px 36px;
+  font-size: 1.4rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin: 0 auto 40px;
+  max-width: 200px;
+  text-align: center;
+  display: block;
+}
+
+.consulting-button:hover {
+  background: #353ab6;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 960px) {
+  .checkbox-groups-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .checkbox-groups-container {
+    grid-template-columns: 1fr;
+  }
+}
+.expert-it-services {
+  background-color: #f9f9fb;
+  padding: 40px 30px;
+  border-radius: 14px;
+  max-width: 900px;
+  margin: 40px auto;
+  box-shadow: 0 4px 12px rgba(44, 50, 73, 0.06);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.expert-it-services h1 {
+  font-size: 2.8rem;
+  color: #242263;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.expert-it-services p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #353a6a;
+}
+
+.expert-it-services .company {
+  font-weight: 700;
+  color: #353ab6;
+}
+
+.intro-line {
+  width: 10%;
+  height: 3px;
+  background-color: #3b1fda; /* golden accent line */
+  margin-top: 20px;
+  border-radius: 2px;
+}
+.tagline .highlight {
+  color: rgb(69, 172, 212);
+  font-weight: bold;
+}
+
+  </style>
+</head>
+<body>
+  <div class="bg-wrapper">
+    <div class="background-image"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+  <a href="index.html" class="logo" tabindex="0" aria-label="Apex Cloud Systems Logo">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/951328f2-fa0b-42f7-ade1-df04af711517.png" alt="ACS Logo" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" tabindex="0">Home</a></li>
+    <li><a href="about.html" tabindex="0">About</a></li>
+    <li><a href="services.html" tabindex="0">Services</a></li>
+    <li><a href="pricing.html" tabindex="0">Pricing</a></li>
+    <li><a href="contact.html" tabindex="0">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+  <div class="landing-page">
+    <div class="content">
+      <h1 class="company-name">APEX CLOUD SYSTEMS</h1>
+      <p class="tagline">
+        Empowering enterprise innovation with secure 
+        <span class="highlight">oracle cloud infrastructure</span> solutions
+      </p>
+      <button class="btn-get-in-touch">Get in Touch</button>
+    </div>
+  </div>
+  <h1 class="gradient-heading">
+    Full Service Oracle Shop For 24/7 Expert Services on Oracle Cloud Infrastructure, Oracle Engineered Systems, Multiple Databases Support and Cyber Security
+  </h1>
+  
+  <p class="company-intro">
+    At Apex Cloud Systems, we specialize in delivering end-to-end Oracle solutions, empowering businesses to harness the full potential of Oracle Cloud Infrastructure, engineered systems, and multi-database environments. With our 24/7 expert services, we ensure seamless migration, optimized performance, and infrastructure management that align with your business goals. Our experienced team of Oracle-certified professionals works hand-in-hand with your organization to design, deploy, and manage robust cloud solutions tailored to your specific needs.
+  </p>
+  
+  <p class="company-intro">
+    Beyond cloud infrastructure, Apex Cloud Systems provides a full spectrum of cyber security services to safeguard mission-critical data and systems against evolving threats. By combining innovation with best-in-class Oracle technologies, we deliver reliable, scalable, and secure solutions that drive agility and long-term success. Whether your focus is modernization, performance enhancement, or fortified security, Apex Cloud Systems is your trusted partner in achieving excellence.
+  </p>
+  <div class="cards-container">
+    <a href="" target="_blank" rel="noopener" class="service-card card-db-replication">
+      <div class="card-logo"></div>
+      <h3>Database Replication Oracle Golden Gate</h3>
+      
+    </a>
+
+    <a href="" target="_blank" rel="noopener" class="service-card card-oracle-engineered">
+      <div class="card-logo"></div>
+      <h3>Oracle Engineered Systems</h3>
+      
+    </a>
+
+    <a href="" target="_blank" rel="noopener" class="service-card card-remote-support">
+      <div class="card-logo"></div>
+      <h3>Remote Database Support</h3>
+      
+    </a>
+
+    <a href="" target="_blank" rel="noopener" class="service-card card-cyber-security">
+      <div class="card-logo"></div>
+      <h3>Managed Cyber Security</h3>
+    
+    </a>
+
+    <a href="" target="_blank" rel="noopener" class="service-card card-cloud-consult">
+      <div class="card-logo"></div>
+      <h3>Oracle Cloud Consulting Services</h3>
+      
+    </a>
+
+    <a href="" target="_blank" rel="noopener" class="service-card card-enterprise-planning">
+      <div class="card-logo"></div>
+      <h3>Enterprise Resource Planning</h3>
+      
+    </a>
+  </div>
+</div>
+<div class="intro-line"></div>
+</section>
+<div class="service-section">
+    <div class="service-content">
+      <h2>WE PROVIDE</h2>
+      <p>
+        <span class="big-text">
+          Best-in-class Database Support &amp; Managed Oracle Engineered Systems Services<br>
+          Apex Cloud Systems believes in delivering unmatched 24/7 remote support on Oracle Engineered Systems, SQL, MySQL, and other databases.<br>
+        </span>
+        <span class="small-text">
+          Our Remote database management teams come with unique expertise on Oracle engineered systems and SQL and MySQL databases. We provide 24 x 7 x 365 monitoring &amp; support services with guaranteed SLAs to help keep your database environments running ensuring high availability so you can focus on your other critical business needs.
+        </span>
+      </p>
+      
+      <ul class="service-list">
+        <li>Oracle Engineered Systems</li>
+        <li>Remote End-to-End Database Support</li>
+        <li>Managed Database Services</li>
+        <li>24/7 Database Monitoring</li>
+        <li>Patching &amp; Performance Tuning</li>
+        <li>Cloud Migration &amp; Replication</li>
+      </ul>
+      <button class="btn-get-in-touch">Get in Touch</button>
+    </div>
+    
+    <div class="service-image">
+      <img src="woww.png" alt="Oracle Engineered System">
+    </div>
+    
+  </div>
+  <div class="intro-line"></div>
+  <div class="cyber-section">
+    <div class="cyber-image">
+      <img src="cs.jpg" alt="Cyber Security">
+    </div>
+    
+    <div class="cyber-content">
+      <h2>Cyber Security at your Fingertips</h2>
+      <p>
+        Helping Companies Achieve Global <span class="highlight">Cyber Security Standards</span><br><br>
+        Security goes far beyond just the network or host—it requires a comprehensive approach to defend against evolving cyber threats and attacks. Businesses must evaluate the complete security profile of their entire IT environment to stay resilient in today’s landscape.
+      </p>
+      <ul class="cyber-list">
+        <li>Content &amp; Data Security</li>
+        <li>Cloud Based Enterprise Security</li>
+        <li>Enterprise Compliance Audit (ISO, HIPPA, SSOE, SOC 1-2)</li>
+        <li>Identity &amp; Access Management</li>
+        <li>Unified Threat Management</li>
+        <li>SSL Certificates &amp; Life Cycle Management</li>
+      </ul>
+      <button class="cyber-btn">FREE CONSULTATION</button>
+    </div>
+  </div>
+  <div class="intro-line"></div>
+ <div class="oci-layout">
+  <div class="oci-left">
+    <h2>Oracle Cloud Infrastructure Consulting & Implementation</h2>
+    <p>
+      Oracle Cloud Infrastructure has become the new standard to host web applications and services, databases, and other mission-critical software.<br>
+      <span class="company">Apex Cloud Systems</span> has a team of OCI certified experts who can make your transition to Oracle Cloud easy, swift, and low cost.
+    </p>
+    <ul>
+      <li>Oracle Cloud Migration</li>
+      <li>Autonomous Database</li>
+      <li>Exadata Cloud @ Customer</li>
+      <li>Oracle Cloud Integration</li>
+      <li>Cloud Native App Implementation</li>
+      <li>End-to-End Integration Support</li>
+    </ul>
+  </div>
+  <div class="oci-right">
+    <img src="gh.png" alt="gh image">
+  </div>
+</div>
+<div class="intro-line"></div>
+<div class="expert-it-services">
+  <h1>Expert IT Services and Technology Consulting for Multiple Industries</h1>
+  <p>
+    Technology has become the backbone of all the industries and we at 
+    <span class="company">Apex Cloud Solutions</span> understand the criticality. Hence we provide unmatched support and IT services and innovative technology solutions to help scale these businesses.
+  </p>
+</div>
+<div class="checkbox-box">
+  <div class="checkbox-groups-container">
+    <div class="checkbox-group">
+      <h3>IT Security Audits</h3>
+      <ul class="tick-list">
+        <li>Vessel DLP Audit</li>
+        <li>Central Audit</li>
+        <li>SOC 1 &amp; 2 Audit</li>
+        <li>Penetration Testing</li>
+        <li>Internet Security</li>
+        <li>Email Gateway Security</li>
+        <li>Access Control</li>
+      </ul>
+    </div>
+
+    <div class="checkbox-group">
+      <h3>Database Services</h3>
+      <ul class="tick-list">
+        <li>Database Support</li>
+        <li>Managed Services</li>
+        <li>Oracle Gold Partner</li>
+        <li>Data Migration</li>
+        <li>Oracle Exadata</li>
+        <li>Oracle Golden Gate</li>
+        <li>Super Cluster</li>
+      </ul>
+    </div>
+
+    <div class="checkbox-group">
+      <h3>Voyage Management</h3>
+      <ul class="tick-list">
+        <li>Disbursement Accounting</li>
+        <li>Voyage Management</li>
+        <li>Supply Chain Visibility</li>
+        <li>AIS Tracking Solution</li>
+        <li>AR/VR Solution</li>
+        <li>Laytime Solution</li>
+        <li>Blockchain Contracts</li>
+      </ul>
+    </div>
+
+    <div class="checkbox-group">
+      <h3>Technology Consulting</h3>
+      <ul class="tick-list">
+        <li>Innovative Solutions</li>
+        <li>Process Digitization</li>
+        <li>Change Management</li>
+        <li>Tailored Softwares</li>
+        <li>Port Based Solutions</li>
+        <li>R&amp;D Support</li>
+        <li>Web Development</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+<a class="consulting-button" href="" target="_blank" rel="noopener noreferrer">Start Consulting</a>
+
+  <div class="intro-line"></div>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
